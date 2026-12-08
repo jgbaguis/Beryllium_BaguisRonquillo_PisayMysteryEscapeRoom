@@ -1,4 +1,5 @@
-import ABC; import abstractmethod
+# STEP 4
+import ABC; from abc import abstractmethod
 
 class EscapePuzzle(ABC):
     # B: CREATE THE CONSTRUCTOR
@@ -16,7 +17,10 @@ class EscapePuzzle(ABC):
         return self.__attempts
 
     def is_correct(self, user_answer):
-        pass
+        if user_answer == self.__answer:
+            return True
+        else:
+            return False
 
     def mark_solved(self):
         self.__solved = True
@@ -28,3 +32,12 @@ class EscapePuzzle(ABC):
     def is_locked_out(self):
         if self.__attempts == 3 and self.__solved == False:
             return self.__solved == True
+
+    # D: CREATE TWO ABSTRACT METHODS
+    @abstractmethod
+    def display_puzzle(self):
+        pass
+
+    @abstractmethod
+    def check_answer(self, user_answer):
+        pass
