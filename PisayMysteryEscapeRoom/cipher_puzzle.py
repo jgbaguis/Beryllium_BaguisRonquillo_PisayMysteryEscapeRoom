@@ -24,4 +24,5 @@ class CipherPuzzle(escape_puzzle.EscapePuzzle):
             else:
                 self.record_attempt()
                 return False
+
                 
