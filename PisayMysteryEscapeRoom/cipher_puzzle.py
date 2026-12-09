@@ -1,7 +1,7 @@
 # STEP 5
-import escape_puzzle
+from escape_puzzle import EscapePuzzle
 
-class CipherPuzzle(escape_puzzle.EscapePuzzle):
+class CipherPuzzle(EscapePuzzle):
     # A: CREATE THE CONSTRUCTOR
     def __init__(self, puzzle_name, answer):
         super().__init__(puzzle_name, answer)
@@ -24,5 +24,6 @@ class CipherPuzzle(escape_puzzle.EscapePuzzle):
             else:
                 self.record_attempt()
                 return False
+
 
                 

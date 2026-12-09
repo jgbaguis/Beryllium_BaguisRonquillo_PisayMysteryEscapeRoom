@@ -1,5 +1,5 @@
 # STEP 4
-import ABC; from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 class EscapePuzzle(ABC):
     # B: CREATE THE CONSTRUCTOR
