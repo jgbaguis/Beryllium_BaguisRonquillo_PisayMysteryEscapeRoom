@@ -30,76 +30,34 @@ def get_current_puzzle():
 
 
 def view_progress():
-   for i in range(3):
-    puzzle = escape_puzzles[i]
-    
-    if puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - AVAILABLE")
-        print("2. Logic Console - LOCKED")
-        print("3. Final Security Lock - LOCKED")
+    statuses = []
+    found_active_or_blocked = False
 
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SOLVED")
-        print("2. Logic Console - AVAILABLE")
-        print("3. Final Security Lock - LOCKED")
+    for i in range(3):
+        puzzle = escape_puzzles[i]
+        raw_status = puzzle.get_status()
 
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SOLVED")
-        print("2. Logic Console - SOLVED")
-        print("3. Final Security Lock - AVAILABLE") 
+        # Adjust these checks if get_status() returns booleans, strings, or numbers
+        is_solved = raw_status in ("SOLVED", "solved", "completed", True)
+        attempts = getattr(puzzle, "attempts", 0)
 
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SOLVED")
-        print("2. Logic Console - SOLVED")
-        print("3. Final Security Lock - SOLVED") 
+        if is_solved:
+            status = "SOLVED"
+        elif not found_active_or_blocked:
+            found_active_or_blocked = True
+            if attempts >= 3:
+                status = "SECURITY LOCKED"
+            else:
+                status = "AVAILABLE"
+        else:
+            status = "LOCKED"
 
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - AVAILABLE")
-        print("3. Final Security Lock - LOCKED")   
+        statuses.append(status)
 
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - SOLVED")
-        print("3. Final Security Lock - AVAILABLE") 
-
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - SOLVED")
-        print("3. Final Security Lock - SOLVED") 
-
-
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - SECURITY LOCKED")
-        print("3. Final Security Lock - AVAILABLE") 
-
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - SECURITY LOCKED")
-        print("3. Final Security Lock - SECURITY LOCKED") 
-
-    elif puzzle.get_status():
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - SECURITY LOCKED")
-        print("3. Final Security Lock - SOLVED") 
-
-
-    else:
-        print(" ===== PUZZLE PROGRESS =====")
-        print("1. Cipher Terminal - SECURITY LOCKED")
-        print("2. Logic Console - SECURITY LOCKED")
-        print("3. Final Security Lock - SOLVED") 
+    print(" ===== PUZZLE PROGRESS =====")
+    print(f"1. Cipher Terminal - {statuses[0]}")
+    print(f"2. Logic Console - {statuses[1]}")
+    print(f"3. Final Security Lock - {statuses[2]}")
 
 def view_attempts(puzzles):
   print("===== INCORRECT ATTEMPTS =====")
@@ -110,3 +68,5 @@ def view_attempts(puzzles):
     total_attempts += puzzle.incorrect_attempts
 
     print(f"Total Incorrect Attempts: {total_attempts}")
+
+
