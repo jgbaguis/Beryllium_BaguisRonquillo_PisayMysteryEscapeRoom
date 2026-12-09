@@ -5,8 +5,8 @@ class CipherPuzzle(EscapePuzzle):
     # A: CREATE THE CONSTRUCTOR
     def __init__(self, puzzle_name, answer):
         super().__init__(puzzle_name, answer)
-        self._EscapePuzzle__puzzle_name = "Cipher Puzzle"
-        self._EscapePuzzle__answer = "PISAY"
+        self.__puzzle_name = "Cipher Puzzle"
+        self.__answer = "PISAY"
 
     # B: OVERRIDE display_puzzle(self)
     def display_puzzle(self):
