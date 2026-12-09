@@ -1,8 +1,8 @@
 # STEP 14
 from escape_puzzle import EscapePuzzle
-from ___ import view_progress
-from ___ import solve_current_puzzle
-from ____ import view_attempts
+from game_system import escape_puzzles
+from game_system import solve_current_puzzle
+from game_system import view_attempts
 
 def main():
     while True:
