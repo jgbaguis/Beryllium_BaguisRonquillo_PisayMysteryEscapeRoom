@@ -1,12 +1,12 @@
 # STEP 6
-from PisayMysteryEscapeRoom.escape_puzzle import EscapePuzzle
+from escape_puzzle import EscapePuzzle
 
 class LogicPuzzle(EscapePuzzle):
     # A: CREATE THE CONSTRUCTOR
     def __init__(self, puzzle_name, answer):
         super().__init__(puzzle_name, answer)
-        self._EscapePuzzle__puzzle_name = "Logic Puzzle"
-        self._EscapePuzzle__answer = 15
+        self.__puzzle_name = "Logic Puzzle"
+        self.__answer = 15
 
     # B: OVERRIDE display_puzzle(self)
     def display_puzzle(self):
