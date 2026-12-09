@@ -69,4 +69,27 @@ def view_attempts(puzzles):
 
     print(f"Total Incorrect Attempts: {total_attempts}")
 
+def solve_current_puzzle():
+  current_puzzle = get_current_puzzle()
 
+  if current_puzzle is None:
+    print("CONGRATULATIONS! All security locks are bypassed. You have escaped!")
+    return
+
+
+  if current_puzzle.is_locked_out():
+    print(f"SECURITY WARNING: {current_puzzle.name} is locked out due to too many wrong answers")
+    return
+
+  is_correct = run_puzzle(current_puzzle)
+
+  if is_correct:
+    next_puzzle = get_current_puzzle()
+    if next_puzzle is not None:
+      print(f"The next puzzle is now here bro: {next_puzzle.name}.")
+    else:
+      print(
+          "CONGRATULATIONS DUDE! You escaped!"
+      )
+  else:
+    print("Returning to the main menu")
