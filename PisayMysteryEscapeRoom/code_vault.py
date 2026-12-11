@@ -1,8 +1,8 @@
 from escape_puzzle import EscapePuzzle
 
 class CodeVault(EscapePuzzle):
-    def __init__(self):
-        super().__init__(5152, "Final Security Lock")
+    def __init__(self, puzzle_name="Final Security Lock", answer="5152"):
+        super().__init__(puzzle_name, answer)
 
 
     def display_puzzle(self):
@@ -15,7 +15,7 @@ class CodeVault(EscapePuzzle):
         print("Enter the final four-digit code.")
 
     def check_answer(self, user_answer):
-        if self.solved == True or self.is_locked_out:
+        if self.get_status() or self.is_locked_out():
             return False    
 
         nospace_answer = user_answer.strip()

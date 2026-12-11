@@ -21,6 +21,7 @@ def run_puzzle(puzzle):
             print("Incorrect. Try again, ye scallywag!")
             if puzzle.is_locked_out():
                 print("That's enough attempts for ya. Ye be locked out of this puzzle till pigs fly!")
+    return puzzle.get_status()
 
 def get_current_puzzle():
   for puzzle in escape_puzzles:
@@ -37,9 +38,8 @@ def view_progress():
         puzzle = escape_puzzles[i]
         raw_status = puzzle.get_status()
 
-        # Adjust these checks if get_status() returns booleans, strings, or numbers
         is_solved = raw_status in ("SOLVED", "solved", "completed", True)
-        attempts = getattr(puzzle, "attempts", 0)
+        attempts = puzzle.get_attempts()
 
         if is_solved:
             status = "SOLVED"
@@ -59,15 +59,16 @@ def view_progress():
     print(f"2. Logic Console - {statuses[1]}")
     print(f"3. Final Security Lock - {statuses[2]}")
 
-def view_attempts(puzzles):
+def view_attempts(puzzles=None):
   print("===== INCORRECT ATTEMPTS =====")
   total_attempts = 0
 
-  for puzzle in escape_puzzles:
-    print(f"{puzzle.name}: {puzzle.incorrect_attempts}")
-    total_attempts += puzzle.incorrect_attempts
+  for puzzle in escape_puzzles if puzzles is None else puzzles:
+    attempts = puzzle.get_attempts()
+    print(f"{puzzle.name}: {attempts}")
+    total_attempts += attempts
 
-    print(f"Total Incorrect Attempts: {total_attempts}")
+  print(f"Total Incorrect Attempts: {total_attempts}")
 
 def solve_current_puzzle():
   current_puzzle = get_current_puzzle()
@@ -81,8 +82,7 @@ def solve_current_puzzle():
     print(f"SECURITY WARNING: {current_puzzle.name} is locked out due to too many wrong answers")
     return
 
-  is_correct = run_puzzle(current_puzzle)
-
+  is_correct = run_puzzle(current_puzzle)                            
   if is_correct:
     next_puzzle = get_current_puzzle()
     if next_puzzle is not None:

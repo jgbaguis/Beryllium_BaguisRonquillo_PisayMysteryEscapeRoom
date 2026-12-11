@@ -3,10 +3,8 @@ from escape_puzzle import EscapePuzzle
 
 class LogicPuzzle(EscapePuzzle):
     # A: CREATE THE CONSTRUCTOR
-    def __init__(self, puzzle_name, answer):
+    def __init__(self, puzzle_name="Logic Puzzle", answer=15):
         super().__init__(puzzle_name, answer)
-        self.__puzzle_name = "Logic Puzzle"
-        self.__answer = 15
 
     # B: OVERRIDE display_puzzle(self)
     def display_puzzle(self):
@@ -19,7 +17,11 @@ class LogicPuzzle(EscapePuzzle):
     # C: OVERRIDE check_answer(self, user_answer)
     def check_answer(self, user_answer):
         if self._EscapePuzzle__solved == False:
-            user_answer = int(user_answer.strip(" "))
+            try:
+                user_answer = int(str(user_answer).strip())
+            except (TypeError, ValueError):
+                self.record_attempt()
+                return False
             if self.is_correct(user_answer):
                 self.mark_solved()
                 return True

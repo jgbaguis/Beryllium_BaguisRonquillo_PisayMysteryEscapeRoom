@@ -8,6 +8,8 @@ class EscapePuzzle(ABC):
         self.__answer = answer
         self.__solved = False
         self.__attempts = 0
+        self.name = puzzle_name
+        self.incorrect_attempts = 0
 
     # C: CREATE REQUIRED METHODS
     def get_status(self):
@@ -26,12 +28,12 @@ class EscapePuzzle(ABC):
         self.__solved = True
 
     def record_attempt(self):
-        if self.__attempts <= 3:
+        if self.__attempts < 3:
             self.__attempts += 1
+            self.incorrect_attempts = self.__attempts
 
     def is_locked_out(self):
-        if self.__attempts == 3 and self.__solved == False:
-            return self.__solved == True
+        return self.__attempts >= 3 and not self.__solved
 
     # D: CREATE TWO ABSTRACT METHODS
     @abstractmethod

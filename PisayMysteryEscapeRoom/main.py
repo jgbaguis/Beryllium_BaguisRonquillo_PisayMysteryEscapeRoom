@@ -1,6 +1,7 @@
 # STEP 14
 from escape_puzzle import EscapePuzzle
 from game_system import escape_puzzles
+from game_system import view_progress
 from game_system import solve_current_puzzle
 from game_system import view_attempts
 
@@ -28,4 +29,5 @@ def main():
         else:
             print("Invalid choice. Please enter a number between 1 and 4.\n")
 
-main()
+if __name__ == "__main__":
+    main()
